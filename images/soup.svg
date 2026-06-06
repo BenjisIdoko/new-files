@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Smoky Turkey Stew">
+  <rect width="900" height="900" fill="#151313"/>
+  <ellipse cx="450" cy="520" rx="330" ry="230" fill="#efe3d4"/>
+  <ellipse cx="450" cy="490" rx="265" ry="170" fill="#a8231d"/>
+  <g fill="#d18335">
+    <circle cx="350" cy="456" r="55"/>
+    <circle cx="500" cy="530" r="68"/>
+    <circle cx="580" cy="425" r="46"/>
+  </g>
+  <g stroke="#ffba20" stroke-width="16" stroke-linecap="round" opacity=".8">
+    <path d="M295 534c72 38 153 44 246 16"/>
+    <path d="M360 395c61-34 131-38 210-8"/>
+  </g>
+  <g fill="#244c2b">
+    <ellipse cx="315" cy="395" rx="42" ry="16" transform="rotate(-24 315 395)"/>
+    <ellipse cx="610" cy="535" rx="46" ry="17" transform="rotate(18 610 535)"/>
+  </g>
+  <text x="450" y="810" text-anchor="middle" fill="#ffdea8" font-family="Arial, sans-serif" font-size="42" font-weight="800">SMOKY TURKEY STEW</text>
+</svg>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Empty Cart — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a class="active" href="empty-cart.html">Cart</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='empty-cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">0</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='menu.html'">Order Now</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="empty-cart">
+      <div class="emoji">🛍</div>
+      <h1 class="cart-title">Your Cart Is Empty</h1>
+      <p>No feast has been added yet. Start with our signature jollof, add a side, then come back here to review your order.</p>
+      <div class="success-actions">
+        <a class="btn btn-red btn-lg" href="menu.html">Browse Menu</a>
+        <a class="btn btn-outline btn-lg" href="catering.html">Plan Catering</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn"><span class="ms" style="font-size:18px">send</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

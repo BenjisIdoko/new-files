@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cart — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a class="active" href="cart.html">Cart</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">2</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='checkout.html'">Checkout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding-top:32px; padding-bottom:80px;">
+    <div class="cart-header">
+      <div class="cart-eyebrow">Your Selection</div>
+      <h1 class="cart-title">Review Your Feast</h1>
+    </div>
+
+    <div class="cart-layout">
+      <div>
+        <div class="cart-items">
+          <div class="cart-item">
+            <div class="cart-item-img"><img src="images/jollof.jpg" alt="Signature Jollof Rice"/></div>
+            <div class="cart-item-body">
+              <div class="cart-item-name">Signature Jollof Rice</div>
+              <div class="cart-item-price">$24.00 each</div>
+              <div class="cart-item-footer">
+                <div class="qty-ctrl">
+                  <button class="qty-btn">−</button>
+                  <span class="qty-num">2</span>
+                  <button class="qty-btn">+</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:16px">
+                  <span class="cart-item-total">$48.00</span>
+                  <button class="cart-remove">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-item">
+            <div class="cart-item-img"><img src="images/plantain.jpg" alt="Fried Plantain"/></div>
+            <div class="cart-item-body">
+              <div class="cart-item-name">Fried Plantain</div>
+              <div class="cart-item-price">$6.00 each</div>
+              <div class="cart-item-footer">
+                <div class="qty-ctrl">
+                  <button class="qty-btn">−</button>
+                  <span class="qty-num">1</span>
+                  <button class="qty-btn">+</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:16px">
+                  <span class="cart-item-total">$6.00</span>
+                  <button class="cart-remove">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cart-upsell">
+          <div class="cart-upsell-title">
+            <div class="cart-upsell-icon"><span class="ms" style="font-size:17px">restaurant</span></div>
+            Complete Your Meal
+          </div>
+          <div class="cart-ups-grid">
+            <div class="cart-ups-card">
+              <div class="cart-ups-img"><img src="images/zobo.jpg" alt="Hibiscus Zobo Tea"/></div>
+              <div style="flex:1;min-width:0">
+                <div class="cart-ups-name">Hibiscus Zobo Tea</div>
+                <div class="cart-ups-price">$5.00</div>
+              </div>
+              <button class="cart-ups-add">+</button>
+            </div>
+            <div class="cart-ups-card">
+              <div class="cart-ups-img"><img src="images/plantain.jpg" alt="Sweet Plantain Chips"/></div>
+              <div style="flex:1;min-width:0">
+                <div class="cart-ups-name">Sweet Plantain Chips</div>
+                <div class="cart-ups-price">$4.00</div>
+              </div>
+              <button class="cart-ups-add">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="order-summary">
+          <div class="summary-title">Order Summary</div>
+          <div class="summary-lines">
+            <div class="summary-line"><span class="summary-line-label">Subtotal (3 items)</span><span class="summary-line-val">$54.00</span></div>
+            <div class="summary-line"><span class="summary-line-label">Delivery Fee</span><span class="summary-line-val">$4.99</span></div>
+            <div class="summary-line"><span class="summary-line-label">Estimated Tax</span><span class="summary-line-val">$4.75</span></div>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-total" style="margin:16px 0 24px">
+            <span class="summary-total-label">Total</span>
+            <span class="summary-total-val">$63.74</span>
+          </div>
+
+          <button class="checkout-btn" onclick="window.location.href='checkout.html'">Proceed to Checkout</button>
+          <p class="summary-legal">By proceeding, you agree to our Terms of Service and acknowledge our Privacy Policy.</p>
+
+          <div class="guarantee-box">
+            <span class="ms guarantee-icon">verified_user</span>
+            <div>
+              <div class="guarantee-title">Griot Guarantee</div>
+              <p class="guarantee-text">Your feast is prepared fresh to order using family recipes and authentic ingredients. Quality is our legacy.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

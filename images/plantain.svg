@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Fried Plantains">
+  <rect width="900" height="900" fill="#161313"/>
+  <circle cx="450" cy="455" r="310" fill="#efe3d4"/>
+  <g fill="#f2ae28" stroke="#9c4b16" stroke-width="16" stroke-linecap="round">
+    <path d="M265 375c102 96 226 106 364 32"/>
+    <path d="M240 520c128 76 255 76 410-10"/>
+    <path d="M335 650c88 31 188 18 279-42"/>
+  </g>
+  <g fill="#6d2c17" opacity=".45">
+    <circle cx="375" cy="394" r="20"/>
+    <circle cx="527" cy="531" r="22"/>
+    <circle cx="445" cy="642" r="17"/>
+  </g>
+  <text x="450" y="810" text-anchor="middle" fill="#ffdea8" font-family="Arial, sans-serif" font-size="42" font-weight="800">FRIED PLANTAINS</text>
+</svg>

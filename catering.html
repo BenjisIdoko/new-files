@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Catering — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a class="active" href="catering.html">Catering</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">0</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='cart.html'">View Cart</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="catering-hero">
+      <div class="eyebrow">Corporate &amp; Private Events</div>
+      <h1 class="hero-h1">
+        <span class="l1">BRING THE</span>
+        <span class="l2">FEAST TO YOU.</span>
+      </h1>
+      <p class="hero-sub">From intimate dinners to corporate banquets of 500+. We bring the full Griot experience — smoky, bold, and unforgettable.</p>
+    </div>
+
+    <!-- PACKAGES -->
+    <div class="packages">
+
+      <div class="pkg-card">
+        <div class="pkg-emoji">🍽</div>
+        <div class="pkg-name">Private Dining</div>
+        <p class="pkg-desc">Intimate gatherings up to 20 guests. Full menu customization. Chef on-site.</p>
+        <div class="pkg-price">From $1,200</div>
+        <ul class="pkg-features">
+          <li>Full menu customization</li>
+          <li>Chef and assistant on-site</li>
+          <li>Setup and cleanup included</li>
+          <li>Up to 20 guests</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-red">Get a Quote</a>
+      </div>
+
+      <div class="pkg-card" style="border:1.5px solid rgba(207,46,46,.3);background:var(--nj-surf-mid)">
+        <div style="font-size:.62rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--nj-gold);margin-bottom:12px">Most Popular</div>
+        <div class="pkg-emoji">🏢</div>
+        <div class="pkg-name">Corporate Events</div>
+        <p class="pkg-desc">Branded experiences for your team. Lagos-style boardroom feasts that build culture.</p>
+        <div class="pkg-price">From $3,500</div>
+        <ul class="pkg-features">
+          <li>Custom branded menu cards</li>
+          <li>Full service staff included</li>
+          <li>AV and presentation ready</li>
+          <li>Up to 150 guests</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-red">Get a Quote</a>
+      </div>
+
+      <div class="pkg-card">
+        <div class="pkg-emoji">💐</div>
+        <div class="pkg-name">Weddings</div>
+        <p class="pkg-desc">The most important day deserves Nigeria's finest. Full ceremony catering.</p>
+        <div class="pkg-price">Custom Quote</div>
+        <ul class="pkg-features">
+          <li>Full ceremony catering</li>
+          <li>Traditional &amp; fusion menus</li>
+          <li>Aso-ebi coordination available</li>
+          <li>Up to 500+ guests</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-red">Get a Quote</a>
+      </div>
+
+    </div>
+
+    <!-- PROCESS -->
+    <div class="process">
+      <div class="process-title">How It Works</div>
+      <h2 class="process-h2">From Enquiry to Feast</h2>
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-title">Submit Enquiry</div>
+          <p class="step-desc">Fill in the form below with your event details. We respond within 24 hours.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-title">Menu Consultation</div>
+          <p class="step-desc">We schedule a call to discuss your menu preferences, dietary requirements, and vision.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-title">Confirm &amp; Deposit</div>
+          <p class="step-desc">Once the menu is agreed we send a quote and secure the date with a 25% deposit.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-title">We Bring the Feast</div>
+          <p class="step-desc">Our team arrives fully equipped. You enjoy the experience. We handle everything.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENQUIRY FORM -->
+    <div class="enquiry-wrap" id="enquiry">
+      <div class="enquiry-title">Get in Touch</div>
+      <p class="enquiry-sub">Tell us about your event and we'll be in touch within 24 hours.</p>
+
+      <form class="form-grid" onsubmit="handleSubmit(event)">
+
+        <div class="form-field">
+          <label class="form-label">Your Name</label>
+          <input type="text" name="contact_name" class="form-input" placeholder="e.g. Chidi Okeke" required/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="contact_email" class="form-input" placeholder="chef@company.com" required/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" name="contact_phone" class="form-input" placeholder="+1 (212) 000-0000"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Event Type</label>
+          <select name="event_type" class="form-input">
+            <option value="">Select event type</option>
+            <option value="private">Private Dining (up to 20)</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="wedding">Wedding Catering</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Expected Guests</label>
+          <input type="number" name="guest_count" class="form-input" placeholder="e.g. 50"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Event Date</label>
+          <input type="date" name="event_date" class="form-input"/>
+        </div>
+
+        <div class="form-field full">
+          <label class="form-label">Tell us about your event</label>
+          <textarea name="message" class="form-input" placeholder="Location, theme, dietary requirements, budget..." required></textarea>
+        </div>
+
+        <div class="form-field full">
+          <button type="submit" class="btn btn-red btn-lg">Send Enquiry</button>
+        </div>
+
+      </form>
+
+      <!-- Success state -->
+      <div class="form-success" id="form-success">
+        <span style="font-size:1.2rem;flex-shrink:0">✓</span>
+        <div>
+          <strong>Enquiry received!</strong><br>
+          Thank you for reaching out. We will be in touch within 24 hours to discuss your event.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  /* In Bricks this is handled by Bricksforge form actions */
+  /* This demo just shows the success state */
+  document.getElementById('form-success').classList.add('show');
+  e.target.style.opacity = '.4';
+  e.target.style.pointerEvents = 'none';
+}
+</script>
+
+</body>
+</html>

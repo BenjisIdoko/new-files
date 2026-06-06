@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Hibiscus Zobo Tea">
+  <rect width="900" height="900" fill="#151313"/>
+  <path d="M330 210h240l-40 470c-6 72-42 106-80 106s-74-34-80-106z" fill="#211f1f" stroke="#e5e2e1" stroke-opacity=".2" stroke-width="12"/>
+  <path d="M357 390h186l-25 288c-5 48-31 73-68 73s-63-25-68-73z" fill="#8f1432"/>
+  <circle cx="450" cy="310" r="56" fill="#cf2e2e"/>
+  <path d="M298 310c68-52 125-67 209-35 55 21 98 15 134-18" fill="none" stroke="#ffb3ac" stroke-width="24" stroke-linecap="round"/>
+  <path d="M560 220c42-41 82-54 122-44-6 49-31 82-78 99z" fill="#2f6d40"/>
+  <text x="450" y="810" text-anchor="middle" fill="#ffdea8" font-family="Arial, sans-serif" font-size="42" font-weight="800">HIBISCUS ZOBO</text>
+</svg>

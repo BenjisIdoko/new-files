@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reservations — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a class="active" href="reservation.html">Reservations</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">0</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='cart.html'">View Cart</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="reservation-hero">
+      <div class="reservation-copy">
+        <div class="eyebrow">Reservations</div>
+        <h1 class="reservation-title">SAVE A SEAT AT <span>THE TABLE.</span></h1>
+        <p class="reservation-sub">Book dinner, a chef's table seat, or a small group experience. We confirm every reservation directly so the kitchen can prepare the right pace and menu for your party.</p>
+
+        <div class="reservation-meta">
+          <div class="reservation-meta-card">
+            <div class="reservation-meta-icon"><span class="ms" style="font-size:24px">schedule</span></div>
+            <div class="reservation-meta-title">Dinner Hours</div>
+            <div class="reservation-meta-text">Tuesday to Sunday<br/>5:00 PM - 10:30 PM</div>
+          </div>
+          <div class="reservation-meta-card">
+            <div class="reservation-meta-icon"><span class="ms" style="font-size:24px">groups</span></div>
+            <div class="reservation-meta-title">Party Size</div>
+            <div class="reservation-meta-text">Tables for 2-8 guests<br/>Private dining by request</div>
+          </div>
+          <div class="reservation-meta-card">
+            <div class="reservation-meta-icon"><span class="ms" style="font-size:24px">restaurant</span></div>
+            <div class="reservation-meta-title">Chef's Table</div>
+            <div class="reservation-meta-text">Tuesday and Thursday<br/>8 seats per night</div>
+          </div>
+          <div class="reservation-meta-card">
+            <div class="reservation-meta-icon"><span class="ms" style="font-size:24px">location_on</span></div>
+            <div class="reservation-meta-title">Location</div>
+            <div class="reservation-meta-text">Manhattan, NYC<br/>Details sent after confirmation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reservation-card">
+        <h2 class="reservation-card-title">Request a Reservation</h2>
+        <p class="reservation-card-sub">Share your preferred date and time. We will reply with availability and confirmation details.</p>
+
+        <form class="form-grid" onsubmit="handleReservation(event)">
+          <div class="form-field">
+            <label class="form-label">Name</label>
+            <input class="form-input" type="text" name="name" placeholder="e.g. Ada Johnson" required/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" name="email" placeholder="ada@example.com" required/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone</label>
+            <input class="form-input" type="tel" name="phone" placeholder="+1 (212) 000-0000"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Guests</label>
+            <select class="form-input" name="guests" required>
+              <option value="">Select party size</option>
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5 guests</option>
+              <option>6 guests</option>
+              <option>7 guests</option>
+              <option>8 guests</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Date</label>
+            <input class="form-input" type="date" name="date" required/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Time</label>
+            <select class="form-input" name="time" required>
+              <option value="">Select time</option>
+              <option>5:00 PM</option>
+              <option>5:30 PM</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Experience</label>
+            <select class="form-input" name="experience">
+              <option>Dinner Reservation</option>
+              <option>Chef's Table</option>
+              <option>Birthday Dinner</option>
+              <option>Private Dining Inquiry</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Notes</label>
+            <textarea class="form-input" name="notes" placeholder="Dietary needs, occasion, accessibility notes, or timing requests"></textarea>
+          </div>
+          <div class="form-field full">
+            <button class="btn btn-red btn-lg" type="submit">Request Reservation</button>
+          </div>
+        </form>
+
+        <div class="reservation-success" id="reservation-success">
+          <strong>Reservation request received.</strong><br/>
+          We will confirm availability by email or phone shortly.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn"><span class="ms" style="font-size:18px">send</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleReservation(event) {
+  event.preventDefault();
+  document.getElementById('reservation-success').classList.add('show');
+  event.target.style.opacity = '.45';
+  event.target.style.pointerEvents = 'none';
+}
+</script>
+
+</body>
+</html>

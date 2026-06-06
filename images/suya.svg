@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Spicy Suya">
+  <rect width="900" height="900" fill="#151313"/>
+  <circle cx="450" cy="455" r="315" fill="#1f1d1d"/>
+  <g stroke="#9b5f35" stroke-width="18" stroke-linecap="round">
+    <path d="M250 665 635 280"/>
+    <path d="M310 720 695 335"/>
+  </g>
+  <g fill="#8a2e1f" stroke="#ffba20" stroke-opacity=".35" stroke-width="10">
+    <rect x="318" y="384" width="116" height="72" rx="24" transform="rotate(-45 376 420)"/>
+    <rect x="420" y="282" width="116" height="72" rx="24" transform="rotate(-45 478 318)"/>
+    <rect x="466" y="480" width="116" height="72" rx="24" transform="rotate(-45 524 516)"/>
+    <rect x="568" y="378" width="116" height="72" rx="24" transform="rotate(-45 626 414)"/>
+  </g>
+  <g fill="#cf2e2e">
+    <circle cx="295" cy="308" r="20"/>
+    <circle cx="632" cy="600" r="24"/>
+    <circle cx="445" cy="660" r="17"/>
+  </g>
+  <text x="450" y="810" text-anchor="middle" fill="#ffdea8" font-family="Arial, sans-serif" font-size="42" font-weight="800">SPICY SUYA</text>
+</svg>

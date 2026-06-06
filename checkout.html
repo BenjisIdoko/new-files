@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Checkout — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">0</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='cart.html'">View Cart</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="eyebrow">Secure Checkout</div>
+    <h1 class="page-title">Review & Complete Your Order</h1>
+
+    <div class="layout">
+      <div>
+        <div class="cart-preview">
+          <div class="preview-label">Order Preview</div>
+          <div id="cart-preview-items">
+            <div class="cart-line">
+              <div>
+                <div class="line-name">2× Signature Jollof Rice</div>
+                <div class="line-heat">Heat: Mild</div>
+              </div>
+              <div class="line-price">$48.00</div>
+            </div>
+            <div class="cart-line">
+              <div>
+                <div class="line-name">1× Fried Plantain</div>
+              </div>
+              <div class="line-price">$6.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-error" id="nj-form-error"></div>
+
+        <div class="form-section-label">Delivery Details</div>
+        <div class="form-grid-2">
+          <div class="form-field full">
+            <label class="form-label">Full Name</label>
+            <input name="customer_name" type="text" class="form-input" placeholder="Chidi Okeke"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Email Address</label>
+            <input name="customer_email" type="email" class="form-input" placeholder="you@email.com"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Phone Number</label>
+            <input name="customer_phone" type="tel" class="form-input" placeholder="+1 (917) 000-0000"/>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Delivery Address</label>
+            <input name="address" type="text" class="form-input" placeholder="341 W 44th St, Apt 2B, New York, NY"/>
+          </div>
+          <div class="form-field full">
+            <label class="form-label">Special Instructions (optional)</label>
+            <textarea name="notes" class="form-input" placeholder="No onions please..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="order-summary">
+          <div class="summary-title">Order Summary</div>
+          <div id="nj-summary-items">
+            <div class="summary-line">
+              <span class="summary-line-label">2× Signature Jollof Rice</span>
+              <span class="summary-line-val">$48.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-label">1× Fried Plantain</span>
+              <span class="summary-line-val">$6.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-label">Subtotal</span>
+              <span class="summary-line-val">$54.00</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-label">Delivery</span>
+              <span class="summary-line-val">$4.99</span>
+            </div>
+            <div class="summary-line">
+              <span class="summary-line-label">Estimated Tax</span>
+              <span class="summary-line-val">$4.75</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-total">
+            <span class="summary-total-label">Total</span>
+            <span class="summary-total-val" id="nj-total-display">$63.74</span>
+          </div>
+
+          <div class="promo-box">
+            <div class="promo-label">🏷 Promo Code</div>
+            <div class="promo-row">
+              <input type="text" id="nj-promo-input" class="promo-input" placeholder="Try JOLLOF10"/>
+              <button class="promo-apply" id="nj-promo-btn">Apply</button>
+            </div>
+            <div class="promo-success" id="nj-promo-success">✓ 10% discount applied!</div>
+            <div class="promo-error" id="nj-promo-error">Invalid code. Try JOLLOF10!</div>
+          </div>
+
+          <button class="checkout-btn" id="nj-pay-btn">
+            Proceed to Payment →
+          </button>
+
+          <p class="summary-legal">
+            Payments processed securely by Stripe.
+            By proceeding you agree to our Terms of Service.
+          </p>
+
+          <div class="guarantee-box">
+            <span class="ms guarantee-icon">verified_user</span>
+            <div>
+              <div class="guarantee-title">Griot Guarantee</div>
+              <p class="guarantee-text">Fresh to order, family recipes, authentic ingredients. Quality is our legacy.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('form-success')?.classList.add('show');
+  e.target.style.opacity = '.4';
+  e.target.style.pointerEvents = 'none';
+}
+</script>
+
+</body>
+</html>

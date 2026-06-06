@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Signature Jollof Rice — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count show">1</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='cart.html'">View Cart</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container page-section">
+    <div class="breadcrumb">
+      <span onclick="window.location.href='index.html'">Home</span>
+      <span class="ms sep">chevron_right</span>
+      <span onclick="window.location.href='menu.html'">Menu</span>
+      <span class="ms sep">chevron_right</span>
+      <span>Signature Jollof Rice</span>
+    </div>
+
+    <section class="product-layout">
+      <div class="product-img-wrap">
+        <img src="images/jollof.svg" alt="Signature Jollof Rice"/>
+        <div class="product-img-overlay"></div>
+        <div class="chef-secret">
+          <div class="chef-secret-tag">Chef's Secret</div>
+          <div class="chef-secret-text">Our tomato base reduces slowly before the rice is folded in, giving every grain a smoky, pepper-rich finish.</div>
+        </div>
+      </div>
+
+      <div class="product-detail">
+        <div class="product-flagship">Flagship Plate</div>
+        <h1 class="product-name">Signature Jollof Rice</h1>
+        <div class="product-rating">
+          <div class="stars">
+            <span class="ms ms-fill">star</span>
+            <span class="ms ms-fill">star</span>
+            <span class="ms ms-fill">star</span>
+            <span class="ms ms-fill">star</span>
+            <span class="ms ms-fill">star_half</span>
+          </div>
+          <span class="rating-count">4.8 from 214 orders</span>
+        </div>
+        <p class="product-tagline">Wood-fire depth, Lagos party-rice energy.</p>
+        <p class="product-desc">Long-grain rice simmered in a concentrated tomato, pepper, and onion base with warm aromatics. Served with crisp slaw, pepper sauce, and your selected heat level.</p>
+        <div class="product-badges">
+          <span class="badge badge-gold">Best Seller</span>
+          <span class="badge badge-hot">Smoky</span>
+          <span class="badge badge-ok">Vegetarian Base</span>
+        </div>
+
+        <div class="heat-box">
+          <div class="heat-box-label">
+            <span class="ms" style="font-size:18px">local_fire_department</span>
+            Choose Heat
+          </div>
+          <div class="heat-options">
+            <button class="heat-btn" type="button" onclick="setHeat(this)">
+              <div class="heat-name">Mild</div>
+              <div class="heat-level">Warm</div>
+            </button>
+            <button class="heat-btn active" type="button" onclick="setHeat(this)">
+              <div class="heat-name">Classic</div>
+              <div class="heat-level">Medium</div>
+            </button>
+            <button class="heat-btn" type="button" onclick="setHeat(this)">
+              <div class="heat-name">Pepper</div>
+              <div class="heat-level">Hot</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="ings">
+          <div class="ing">
+            <div class="ing-emoji">🍅</div>
+            <div class="ing-label">Tomato<br/>Base</div>
+          </div>
+          <div class="ing">
+            <div class="ing-emoji">🌶</div>
+            <div class="ing-label">Scotch<br/>Bonnet</div>
+          </div>
+          <div class="ing">
+            <div class="ing-emoji">🔥</div>
+            <div class="ing-label">Smoke<br/>Finish</div>
+          </div>
+        </div>
+
+        <div class="add-row">
+          <div class="qty-ctrl">
+            <button class="qty-btn" type="button" onclick="changeQty(-1)">−</button>
+            <span class="qty-num" id="qty">1</span>
+            <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
+          </div>
+          <button class="add-btn-full" type="button" onclick="window.location.href='cart.html'">
+            <span class="ms" style="font-size:20px">shopping_bag</span>
+            Add to Cart · <span id="total">$24.00</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="upsell-head">
+        <div>
+          <h2 class="upsell-title">Pairs Well With</h2>
+          <p class="upsell-sub">Round out the plate with cooling drinks and crisp sides.</p>
+        </div>
+      </div>
+      <div class="upsell-grid">
+        <article class="upsell-card">
+          <div class="upsell-img">
+            <img src="images/plantain.svg" alt="Fried Plantains"/>
+            <span class="upsell-badge">$6</span>
+          </div>
+          <div class="upsell-body">
+            <div class="upsell-name">Fried Plantains</div>
+            <p class="upsell-desc">Sweet caramelized edges with soft centers.</p>
+            <button class="upsell-add" type="button">Add Side</button>
+          </div>
+        </article>
+        <article class="upsell-card">
+          <div class="upsell-img">
+            <img src="images/zobo.svg" alt="Hibiscus Zobo Tea"/>
+            <span class="upsell-badge">$5</span>
+          </div>
+          <div class="upsell-body">
+            <div class="upsell-name">Hibiscus Zobo Tea</div>
+            <p class="upsell-desc">Tart hibiscus, ginger, clove, and citrus.</p>
+            <button class="upsell-add" type="button">Add Drink</button>
+          </div>
+        </article>
+        <article class="upsell-card">
+          <div class="upsell-img">
+            <img src="images/suya.svg" alt="Spicy Suya"/>
+            <span class="upsell-badge">$18</span>
+          </div>
+          <div class="upsell-body">
+            <div class="upsell-name">Spicy Suya</div>
+            <p class="upsell-desc">Char-grilled beef with peanut-kuli spice.</p>
+            <button class="upsell-add" type="button">Add Protein</button>
+          </div>
+        </article>
+        <article class="upsell-card">
+          <div class="upsell-img">
+            <img src="images/soup.svg" alt="Smoky Turkey Stew"/>
+            <span class="upsell-badge">$19</span>
+          </div>
+          <div class="upsell-body">
+            <div class="upsell-name">Smoky Turkey Stew</div>
+            <p class="upsell-desc">Slow-cooked pepper base with tender turkey.</p>
+            <button class="upsell-add" type="button">Add Stew</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn"><span class="ms" style="font-size:18px">send</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="sticky-bar-inner">
+    <div class="sticky-info">
+      <div class="sticky-name">Signature Jollof Rice</div>
+      <div class="sticky-sub">Classic heat · Ready for checkout</div>
+    </div>
+    <div class="sticky-spacer"></div>
+    <div>
+      <div class="sticky-total-label">Total</div>
+      <div class="sticky-total-val" id="sticky-total">$24.00</div>
+    </div>
+    <button class="sticky-add-btn" type="button" onclick="window.location.href='cart.html'">
+      <span class="ms" style="font-size:18px">shopping_bag</span>
+      Add
+    </button>
+  </div>
+</div>
+
+<script>
+const price = 24;
+let quantity = 1;
+
+function changeQty(delta) {
+  quantity = Math.max(1, quantity + delta);
+  document.getElementById('qty').textContent = quantity;
+  document.getElementById('total').textContent = `$${(price * quantity).toFixed(2)}`;
+  document.getElementById('sticky-total').textContent = `$${(price * quantity).toFixed(2)}`;
+}
+
+function setHeat(button) {
+  document.querySelectorAll('.heat-btn').forEach((heatButton) => heatButton.classList.remove('active'));
+  button.classList.add('active');
+}
+</script>
+
+</body>
+</html>

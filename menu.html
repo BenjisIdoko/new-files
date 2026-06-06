@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Nigerian Jollof NYC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="our-story.html">Our Story</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="window.location.href='cart.html'">
+        <span class="ms" style="font-size:22px">shopping_bag</span>
+        <span id="nb" class="cart-count">0</span>
+      </div>
+      <button class="btn btn-red" onclick="window.location.href='cart.html'">Order Now</button>
+    </div>
+  </div>
+</nav>
+
+<main id="app">
+  <section class="menu-hero">
+    <div class="container">
+      <div class="menu-hero-deco">MENU</div>
+      <h1 class="menu-h1">
+        <span class="l1">FIRE-WOOD</span>
+        <span class="l2">FLAVORS ON THE MENU</span>
+      </h1>
+      <p class="menu-sub">Explore our full lineup of heritage-forward mains, soups, sides, and drinks crafted for bold appetites and modern rituals.</p>
+    </div>
+  </section>
+
+  <section class="container page-section">
+    <div class="menu-section">
+      <div class="menu-section-head">
+        <div>
+          <h2 class="menu-section-title">Signature Plates</h2>
+          <p class="menu-section-sub">Rich, smoky, and built to share — our flagship dishes are the heart of the kitchen.</p>
+        </div>
+      </div>
+
+      <div class="proteins-top">
+        <article class="protein-feat">
+          <div class="protein-feat-img">
+            <img src="images/jollof.jpg" alt="Signature Jollof Rice"/>
+          </div>
+          <div class="protein-feat-body">
+            <div>
+              <div class="protein-feat-badges">
+                <span class="badge badge-gold">Feature</span>
+              </div>
+              <div class="protein-feat-name">Signature Jollof Rice</div>
+              <div class="protein-feat-desc">Slow-simmered over wood fire with concentrated tomato and scotch bonnet, finished with a smoky edge.</div>
+            </div>
+            <div class="protein-feat-footer">
+              <div class="price-tag">$24</div>
+              <a href="cart.html" class="add-link">Add to Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="protein-feat">
+          <div class="protein-feat-img">
+            <img src="images/suya.jpg" alt="Spicy Suya"/>
+          </div>
+          <div class="protein-feat-body">
+            <div>
+              <div class="protein-feat-badges">
+                <span class="badge badge-hot">Hot</span>
+                <span class="badge badge-red">Signature</span>
+              </div>
+              <div class="protein-feat-name">Spicy Suya</div>
+              <div class="protein-feat-desc">Beef flank char-grilled with peanut-kuli spice, served with cooling red onions and tomatoes.</div>
+            </div>
+            <div class="protein-feat-footer">
+              <div class="price-tag">$18</div>
+              <a href="cart.html" class="add-link">Add to Order</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-head">
+        <div>
+          <h2 class="menu-section-title">Soups & Stews</h2>
+          <p class="menu-section-sub">Comforting bowls with layers of depth, heat, and tradition.</p>
+        </div>
+      </div>
+
+      <div class="soups-grid">
+        <div class="soup-card">
+          <div class="soup-img"><img src="images/mackerel.jpg" alt="Mackerel Soul"/></div>
+          <div class="soup-body">
+            <div class="soup-head">
+              <div class="soup-name">Mackerel Soul</div>
+              <div class="price-tag">$22</div>
+            </div>
+            <p class="soup-desc">Ocean-caught mackerel in a roasted pepper broth with iru, smoked to rich depth.</p>
+          </div>
+        </div>
+        <div class="soup-card">
+          <div class="soup-img"><img src="images/tilapia.jpg" alt="Tilapia Feast"/></div>
+          <div class="soup-body">
+            <div class="soup-head">
+              <div class="soup-name">Tilapia Feast</div>
+              <div class="price-tag">$26</div>
+            </div>
+            <p class="soup-desc">Whole tilapia glazed in ginger-garlic pepper sauce, served with a vibrant tomato stew.</p>
+          </div>
+        </div>
+        <div class="soup-card">
+          <div class="soup-img"><img src="images/soup.jpg" alt="Smoky Turkey Stew"/></div>
+          <div class="soup-body">
+            <div class="soup-head">
+              <div class="soup-name">Smoky Turkey Stew</div>
+              <div class="price-tag">$19</div>
+            </div>
+            <p class="soup-desc">Tender turkey braided into a slow-cooked pepper base with toasted spices and caramelized onions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-head">
+        <div>
+          <h2 class="menu-section-title">Sides & Snacks</h2>
+          <p class="menu-section-sub">Perfect companions that balance heat with sweet, salty, and savory notes.</p>
+        </div>
+      </div>
+
+      <div class="small-grid">
+        <div class="small-card">
+          <div class="small-card-img"><img src="images/plantain.jpg" alt="Fried Plantains"/></div>
+          <div class="small-card-body">
+            <div class="small-card-name">Fried Plantains</div>
+            <div class="small-card-price">$6</div>
+            <div class="small-card-add">Sweet & caramelized</div>
+          </div>
+        </div>
+        <div class="small-card">
+          <div class="small-card-img"><img src="images/jollof2.jpg" alt="Moin Moin"/></div>
+          <div class="small-card-body">
+            <div class="small-card-name">Moin Moin</div>
+            <div class="small-card-price">$7</div>
+            <div class="small-card-add">Steamed honey-bean cake</div>
+          </div>
+        </div>
+        <div class="small-card">
+          <div class="small-card-img"><img src="images/soup.jpg" alt="Steamed Gbegiri"/></div>
+          <div class="small-card-body">
+            <div class="small-card-name">Steamed Gbegiri</div>
+            <div class="small-card-price">$5</div>
+            <div class="small-card-add">Silky bean soup classic</div>
+          </div>
+        </div>
+        <div class="small-card">
+          <div class="small-card-img"><img src="images/plantain.jpg" alt="Puff Puff Trio"/></div>
+          <div class="small-card-body">
+            <div class="small-card-name">Puff Puff Trio</div>
+            <div class="small-card-price">$8</div>
+            <div class="small-card-add">Warm, pillowy dough balls</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <div class="menu-section-head">
+        <div>
+          <h2 class="menu-section-title">Drinks & Pairings</h2>
+          <p class="menu-section-sub">Refreshments designed to cool the heat and lock the meal together.</p>
+        </div>
+      </div>
+
+      <div class="upsell-grid">
+        <div class="upsell-card">
+          <div class="upsell-img"><img src="images/zobo.jpg" alt="Zobo Tea"/></div>
+          <div class="upsell-body">
+            <div class="upsell-name">Hibiscus Zobo Tea</div>
+            <div class="upsell-desc">Cold-pressed with ginger, clove, and fresh citrus.</div>
+            <button class="upsell-add">$5</button>
+          </div>
+        </div>
+        <div class="upsell-card">
+          <div class="upsell-img"><img src="images/plantain.jpg" alt="Plantain Chips"/></div>
+          <div class="upsell-body">
+            <div class="upsell-name">Sweet Plantain Chips</div>
+            <div class="upsell-desc">Crunchy, golden slices with a hint of sea salt.</div>
+            <button class="upsell-add">$4</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">Nigerian Jollof NYC</div>
+        <p class="footer-brand-desc">Crafting cultural bridges through the art of the perfect simmer. Located in the heart of Manhattan.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Stay Informed</div>
+        <p class="footer-nl-desc">Join the inner circle for secret menu drops and cultural events.</p>
+        <div class="footer-nl-row">
+          <input type="email" placeholder="Email address" class="footer-nl-input"/>
+          <button class="footer-nl-btn"><span class="ms" style="font-size:18px">send</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Nigerian Jollof NYC. The Modern Griot Experience</p>
+      <div class="footer-bottom-links">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+        <span>Accessibility</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

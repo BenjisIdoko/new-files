@@ -1,0 +1,966 @@
+/* ═══════════════════════════════════════════════════════════
+   NIGERIAN JOLLOF NYC — BRICKSFORGE FORMS GLOBAL CSS
+   Uses your actual Bricks variable names from bricks-variables.json
+   Paste into: Bricks → Settings → Custom CSS
+═══════════════════════════════════════════════════════════ */
+
+/* ── DERIVED TOKENS ─────────────────────────────────────────
+   Only values not already in your Bricks variables.
+   Everything else references your existing vars directly.
+─────────────────────────────────────────────────────────── */
+:root {
+  /* Border colours built from your palette */
+  --nj-border-base:   rgba(255, 255, 255, 0.06);
+  --nj-border-md:     rgba(255, 255, 255, 0.10);
+  --nj-border-focus:  rgba(255, 186, 32, 0.40);   /* gold focus ring */
+  --nj-border-error:  rgba(207, 46, 46, 0.40);    /* red error ring  */
+  --nj-border-valid:  rgba(76, 175, 130, 0.30);   /* success border  */
+
+  /* Glow shadows not in your shadow set */
+  --nj-glow-focus:    0 0 0 3px rgba(255, 186, 32, 0.08);
+  --nj-glow-error:    0 0 0 3px rgba(207, 46, 46, 0.08);
+  --nj-glow-submit:   0 0 0 3px rgba(207, 46, 46, 0.30);
+
+  /* Dim overlays */
+  --nj-red-dim:       rgba(207, 46, 46, 0.14);
+  --nj-gold-dim:      rgba(255, 186, 32, 0.12);
+  --nj-success-dim:   rgba(76, 175, 130, 0.10);
+  --nj-error-dim:     rgba(207, 46, 46, 0.10);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   1. FORM WRAPPER
+═══════════════════════════════════════════════════════════ */
+
+.brf-form,
+.brxe-brf-pro-forms,
+[data-brx-brf-form] {
+  width: 100%;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   2. FIELD ROWS
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-form-field,
+.brf-form .brf-field-wrapper,
+.brf-form .form-field,
+.brf-form-row {
+  margin-bottom: var(--nj-space-xl);   /* 1.5rem */
+  position: relative;
+}
+
+.brf-form .brf-form-field:last-of-type {
+  margin-bottom: 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   3. LABELS
+═══════════════════════════════════════════════════════════ */
+
+.brf-form label,
+.brf-form .brf-label,
+.brf-form .form-label {
+  display: block;
+  font-size: var(--nj-label-sm);          /* 0.68rem */
+  font-weight: var(--brick-w-bold);       /* 700 */
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nj-on-surface-dim);        /* #8a8280 */
+  margin-bottom: var(--nj-space-sm);      /* 0.5rem */
+  line-height: 1;
+  cursor: default;
+  transition:
+    color var(--nj-dur-fast) var(--nj-ease);  /* 0.15s */
+}
+
+/* Label turns gold when field inside is focused */
+.brf-form .brf-form-field:focus-within label,
+.brf-form .brf-field-wrapper:focus-within label {
+  color: var(--nj-tertiary);    /* #ffba20 */
+}
+
+/* Required asterisk */
+.brf-form label .required,
+.brf-form label abbr[title="required"],
+.brf-form label .brf-required {
+  color: var(--nj-primary);     /* #ffb3ac */
+  margin-left: 3px;
+  text-decoration: none;
+  font-style: normal;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   4. BASE INPUT STYLES
+═══════════════════════════════════════════════════════════ */
+
+.brf-form input[type="text"],
+.brf-form input[type="email"],
+.brf-form input[type="tel"],
+.brf-form input[type="number"],
+.brf-form input[type="password"],
+.brf-form input[type="url"],
+.brf-form input[type="search"],
+.brf-form input[type="date"],
+.brf-form input[type="time"],
+.brf-form input[type="datetime-local"],
+.brf-form input[type="month"],
+.brf-form input[type="week"],
+.brf-form textarea,
+.brf-form select,
+.brf-form .brf-input,
+.brf-form .brf-textarea,
+.brf-form .brf-select {
+  width: 100%;
+  background:    var(--nj-surface-mid);    /* #201f1f */
+  border:        1.5px solid var(--nj-border-base);
+  border-radius: var(--nj-radius-md);      /* 0.75rem */
+  padding:       var(--nj-space-md) var(--nj-space-lg);  /* 0.75rem 1rem */
+  font-size:     var(--nj-body-sm);        /* 0.9375rem */
+  font-weight:   var(--brick-w-regular);   /* 400 */
+  font-family:   'Plus Jakarta Sans', sans-serif;
+  color:         var(--nj-on-surface);     /* #e5e2e1 */
+  line-height:   var(--brick-body-lh);     /* 1.65 */
+  outline:       none;
+  appearance:    none;
+  -webkit-appearance: none;
+  transition:
+    border-color  var(--nj-dur-fast) var(--nj-ease),
+    background    var(--nj-dur-fast) var(--nj-ease),
+    box-shadow    var(--nj-dur-fast) var(--nj-ease);
+  box-sizing: border-box;
+}
+
+
+/* ── 4a. PLACEHOLDER ─────────────────────────────────────── */
+
+.brf-form input::placeholder,
+.brf-form textarea::placeholder {
+  color:   var(--nj-on-surface-muted);   /* #5a5450 */
+  opacity: 1;
+}
+
+.brf-form input::-webkit-input-placeholder,
+.brf-form textarea::-webkit-input-placeholder {
+  color: var(--nj-on-surface-muted);
+}
+
+.brf-form input::-moz-placeholder,
+.brf-form textarea::-moz-placeholder {
+  color:   var(--nj-on-surface-muted);
+  opacity: 1;
+}
+
+.brf-form input:-ms-input-placeholder,
+.brf-form textarea:-ms-input-placeholder {
+  color: var(--nj-on-surface-muted);
+}
+
+
+/* ── 4b. HOVER ───────────────────────────────────────────── */
+
+.brf-form input[type="text"]:hover,
+.brf-form input[type="email"]:hover,
+.brf-form input[type="tel"]:hover,
+.brf-form input[type="number"]:hover,
+.brf-form input[type="password"]:hover,
+.brf-form input[type="url"]:hover,
+.brf-form input[type="date"]:hover,
+.brf-form textarea:hover,
+.brf-form select:hover {
+  border-color: var(--nj-border-md);
+  background:   var(--nj-surface-hi);    /* #2a2a2a */
+}
+
+
+/* ── 4c. FOCUS ───────────────────────────────────────────── */
+
+.brf-form input[type="text"]:focus,
+.brf-form input[type="email"]:focus,
+.brf-form input[type="tel"]:focus,
+.brf-form input[type="number"]:focus,
+.brf-form input[type="password"]:focus,
+.brf-form input[type="url"]:focus,
+.brf-form input[type="date"]:focus,
+.brf-form textarea:focus,
+.brf-form select:focus {
+  border-color: var(--nj-border-focus);
+  background:   var(--nj-surface-mid);
+  box-shadow:   var(--nj-glow-focus);
+  color:        var(--nj-on-surface);
+}
+
+.brf-form input:focus-visible,
+.brf-form textarea:focus-visible,
+.brf-form select:focus-visible {
+  outline: none;
+}
+
+
+/* ── 4d. ACTIVE ──────────────────────────────────────────── */
+
+.brf-form input:active,
+.brf-form textarea:active,
+.brf-form select:active {
+  border-color: var(--nj-border-focus);
+}
+
+
+/* ── 4e. DISABLED ────────────────────────────────────────── */
+
+.brf-form input:disabled,
+.brf-form textarea:disabled,
+.brf-form select:disabled,
+.brf-form input[readonly],
+.brf-form textarea[readonly] {
+  background:   var(--nj-surface-lo);    /* #1c1b1b */
+  border-color: rgba(255, 255, 255, 0.03);
+  color:        var(--nj-on-surface-muted);
+  cursor:       not-allowed;
+  opacity:      0.6;
+}
+
+.brf-form input:disabled::placeholder,
+.brf-form textarea:disabled::placeholder {
+  opacity: 0.5;
+}
+
+
+/* ── 4f. VALID (filled + not focused) ───────────────────── */
+
+.brf-form input:valid:not(:placeholder-shown):not(:focus),
+.brf-form textarea:valid:not(:placeholder-shown):not(:focus) {
+  border-color: var(--nj-border-valid);
+}
+
+
+/* ── 4g. INVALID / ERROR ─────────────────────────────────── */
+
+.brf-form input:invalid:not(:placeholder-shown):not(:focus),
+.brf-form textarea:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: var(--nj-border-error);
+}
+
+.brf-form input.brf-error,
+.brf-form textarea.brf-error,
+.brf-form select.brf-error,
+.brf-form input.error,
+.brf-form textarea.error,
+.brf-form select.error {
+  border-color: var(--nj-border-error) !important;
+  box-shadow:   var(--nj-glow-error)   !important;
+}
+
+/* Inline error message */
+.brf-form .brf-error-message,
+.brf-form .brf-field-error,
+.brf-form .form-error-message {
+  display:      block;
+  font-size:    var(--nj-label-sm);       /* 0.68rem */
+  font-weight:  var(--brick-w-bold);
+  color:        var(--nj-primary);        /* #ffb3ac */
+  margin-top:   var(--nj-space-xs);       /* 0.25rem */
+  padding-left: 2px;
+  line-height:  1.4;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   5. TEXTAREA
+═══════════════════════════════════════════════════════════ */
+
+.brf-form textarea {
+  resize:     vertical;
+  min-height: 100px;
+  max-height: 320px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   6. SELECT
+═══════════════════════════════════════════════════════════ */
+
+.brf-form select {
+  cursor:       pointer;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat:   no-repeat;
+  background-position: right 14px center;
+  background-size:     16px;
+}
+
+.brf-form select:focus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffba20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+}
+
+.brf-form select option {
+  background: var(--nj-surface-highest);  /* #353535 */
+  color:      var(--nj-on-surface);
+  padding:    8px;
+}
+
+.brf-form select option:checked {
+  background: var(--nj-primary-container);  /* #cf2e2e */
+  color:      var(--nj-on-primary-container);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   7. CHECKBOX & RADIO
+═══════════════════════════════════════════════════════════ */
+
+.brf-form input[type="checkbox"],
+.brf-form input[type="radio"] {
+  width:              18px;
+  height:             18px;
+  min-width:          18px;
+  background:         var(--nj-surface-mid);
+  border:             1.5px solid var(--nj-border-md);
+  border-radius:      var(--nj-radius-sm);     /* 0.5rem */
+  cursor:             pointer;
+  appearance:         none;
+  -webkit-appearance: none;
+  padding:            0;
+  margin:             0;
+  display:            inline-flex;
+  align-items:        center;
+  justify-content:    center;
+  transition:
+    background    var(--nj-dur-fast) var(--nj-ease),
+    border-color  var(--nj-dur-fast) var(--nj-ease),
+    box-shadow    var(--nj-dur-fast) var(--nj-ease);
+  flex-shrink:    0;
+  vertical-align: middle;
+}
+
+.brf-form input[type="radio"] {
+  border-radius: var(--nj-radius-full);
+}
+
+/* Hover */
+.brf-form input[type="checkbox"]:hover,
+.brf-form input[type="radio"]:hover {
+  border-color: var(--nj-tertiary);       /* #ffba20 */
+  background:   var(--nj-surface-hi);
+}
+
+/* Focus */
+.brf-form input[type="checkbox"]:focus,
+.brf-form input[type="radio"]:focus {
+  border-color: var(--nj-tertiary);
+  box-shadow:   0 0 0 3px var(--nj-gold-dim);
+  outline:      none;
+}
+
+/* Checked — checkbox */
+.brf-form input[type="checkbox"]:checked {
+  background:   var(--nj-primary-container);  /* #cf2e2e */
+  border-color: var(--nj-primary-container);
+}
+
+.brf-form input[type="checkbox"]:checked::after {
+  content:      '';
+  display:      block;
+  width:        5px;
+  height:       9px;
+  border:       2px solid var(--nj-on-primary-container);
+  border-top:   none;
+  border-left:  none;
+  transform:    rotate(45deg) translate(-1px, -1px);
+}
+
+/* Checked — radio */
+.brf-form input[type="radio"]:checked {
+  background:   var(--nj-primary-container);
+  border-color: var(--nj-primary-container);
+  box-shadow:   inset 0 0 0 3px var(--nj-surface-mid);
+}
+
+/* Inline label */
+.brf-form .brf-checkbox-label,
+.brf-form .brf-radio-label,
+.brf-form label.brf-choice-label {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--nj-space-md);    /* 0.75rem */
+  font-size:      var(--nj-body-sm);
+  font-weight:    var(--brick-w-medium);
+  color:          var(--nj-on-surface-dim);
+  cursor:         pointer;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: color var(--nj-dur-fast) var(--nj-ease);
+}
+
+.brf-form .brf-checkbox-label:hover,
+.brf-form .brf-radio-label:hover {
+  color: var(--nj-on-surface);
+}
+
+/* Group layout */
+.brf-form .brf-checkbox-group,
+.brf-form .brf-radio-group {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--nj-space-lg);   /* 1rem */
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   8. FILE UPLOAD
+═══════════════════════════════════════════════════════════ */
+
+.brf-form input[type="file"] {
+  background:    var(--nj-surface-mid);
+  border:        1.5px dashed var(--nj-border-md);
+  border-radius: var(--nj-radius-md);
+  padding:       var(--nj-space-2xl) var(--nj-space-lg);
+  color:         var(--nj-on-surface-dim);
+  cursor:        pointer;
+  font-size:     var(--nj-body-sm);
+  transition:
+    border-color  var(--nj-dur-fast) var(--nj-ease),
+    background    var(--nj-dur-fast) var(--nj-ease);
+}
+
+.brf-form input[type="file"]:hover {
+  border-color: var(--nj-tertiary);
+  background:   var(--nj-surface-hi);
+}
+
+.brf-form input[type="file"]:focus {
+  border-color: var(--nj-border-focus);
+  box-shadow:   var(--nj-glow-focus);
+  outline:      none;
+}
+
+.brf-form input[type="file"]::file-selector-button {
+  background:    var(--nj-surface-highest);
+  color:         var(--nj-on-surface);
+  border:        none;
+  border-radius: var(--nj-radius-sm);
+  padding:       var(--nj-space-sm) var(--nj-space-lg);
+  font-size:     var(--nj-label-md);
+  font-weight:   var(--brick-w-bold);
+  font-family:   'Plus Jakarta Sans', sans-serif;
+  cursor:        pointer;
+  margin-right:  var(--nj-space-lg);
+  transition:    background var(--nj-dur-fast) var(--nj-ease);
+}
+
+.brf-form input[type="file"]::file-selector-button:hover {
+  background: var(--nj-primary-container);
+  color:      var(--nj-on-primary-container);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   9. RANGE SLIDER
+═══════════════════════════════════════════════════════════ */
+
+.brf-form input[type="range"] {
+  -webkit-appearance: none;
+  appearance:         none;
+  width:              100%;
+  height:             4px;
+  background:         var(--nj-surface-highest);
+  border:             none;
+  border-radius:      var(--nj-radius-full);
+  outline:            none;
+  padding:            0;
+  cursor:             pointer;
+}
+
+.brf-form input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width:              20px;
+  height:             20px;
+  background:         var(--nj-primary-container);
+  border-radius:      var(--nj-radius-full);
+  cursor:             pointer;
+  border:             3px solid var(--nj-surface-mid);
+  box-shadow:         var(--brick-shadow-jg);
+  transition:         transform var(--nj-dur-fast) var(--nj-ease);
+}
+
+.brf-form input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.brf-form input[type="range"]::-moz-range-thumb {
+  width:         20px;
+  height:        20px;
+  background:    var(--nj-primary-container);
+  border-radius: var(--nj-radius-full);
+  cursor:        pointer;
+  border:        3px solid var(--nj-surface-mid);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   10. SUBMIT BUTTON
+═══════════════════════════════════════════════════════════ */
+
+/* ── Default ─────────────────────────────────────────────── */
+.brf-form button[type="submit"],
+.brf-form input[type="submit"],
+.brf-form .brf-submit,
+.brf-form .brf-submit-btn,
+.brf-form .brf-button[type="submit"] {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--nj-space-md);
+  width:           100%;
+  padding:         var(--nj-space-lg) var(--nj-space-2xl);  /* 1rem 2rem */
+  background:      var(--nj-grad-cta);   /* linear-gradient(135deg,#cf2e2e,#a52424) */
+  color:           var(--nj-on-primary-container);
+  border:          none;
+  border-radius:   var(--nj-radius-lg);  /* 1rem */
+  font-size:       var(--nj-body-md);    /* 1rem */
+  font-weight:     900;
+  font-family:     'Plus Jakarta Sans', sans-serif;
+  letter-spacing:  0.02em;
+  text-transform:  uppercase;
+  cursor:          pointer;
+  box-shadow:      var(--brick-shadow-jg);
+  transition:
+    background   var(--nj-dur-base) var(--nj-ease),
+    transform    var(--nj-dur-fast) var(--nj-ease),
+    box-shadow   var(--nj-dur-base) var(--nj-ease),
+    opacity      var(--nj-dur-base) var(--nj-ease);
+  position:        relative;
+  overflow:        hidden;
+  margin-top:      var(--nj-space-md);
+  line-height:     1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Shimmer sweep */
+.brf-form button[type="submit"]::before,
+.brf-form .brf-submit::before {
+  content:    '';
+  position:   absolute;
+  top:        0;
+  left:       -100%;
+  width:      60%;
+  height:     100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  transition: left var(--nj-dur-slow) var(--nj-ease);
+  pointer-events: none;
+}
+
+/* ── Hover ───────────────────────────────────────────────── */
+.brf-form button[type="submit"]:hover,
+.brf-form input[type="submit"]:hover,
+.brf-form .brf-submit:hover,
+.brf-form .brf-submit-btn:hover {
+  background:  linear-gradient(135deg, #b52626 0%, #8e1e1e 100%);
+  transform:   translateY(-2px) scale(1.01);
+  box-shadow:
+    0 20px 48px rgba(207, 46, 46, 0.32),
+    0 4px  12px rgba(207, 46, 46, 0.20);
+}
+
+.brf-form button[type="submit"]:hover::before,
+.brf-form .brf-submit:hover::before {
+  left: 150%;
+}
+
+/* ── Active / Pressed ────────────────────────────────────── */
+.brf-form button[type="submit"]:active,
+.brf-form input[type="submit"]:active,
+.brf-form .brf-submit:active,
+.brf-form .brf-submit-btn:active {
+  transform:  translateY(0) scale(0.98);
+  box-shadow: var(--brick-shadow-float);
+  background: linear-gradient(135deg, #a52424 0%, #7e1818 100%);
+  transition:
+    transform   0.08s var(--nj-ease),
+    box-shadow  0.08s var(--nj-ease);
+}
+
+/* ── Focus ───────────────────────────────────────────────── */
+.brf-form button[type="submit"]:focus,
+.brf-form input[type="submit"]:focus,
+.brf-form .brf-submit:focus,
+.brf-form .brf-submit-btn:focus {
+  outline:    none;
+  box-shadow:
+    var(--brick-shadow-jg),
+    var(--nj-glow-submit);
+}
+
+/* ── Focus Visible (keyboard nav) ────────────────────────── */
+.brf-form button[type="submit"]:focus-visible,
+.brf-form .brf-submit:focus-visible {
+  outline:        2px solid var(--nj-primary);   /* #ffb3ac */
+  outline-offset: 3px;
+  box-shadow:     var(--brick-shadow-jg);
+}
+
+/* ── Disabled ────────────────────────────────────────────── */
+.brf-form button[type="submit"]:disabled,
+.brf-form input[type="submit"]:disabled,
+.brf-form .brf-submit:disabled,
+.brf-form .brf-submit-btn:disabled {
+  opacity:        0.45;
+  cursor:         not-allowed;
+  transform:      none;
+  box-shadow:     none;
+  pointer-events: none;
+}
+
+/* ── Loading (add class "brf-loading" or "loading" via JS) ─ */
+.brf-form button[type="submit"].loading,
+.brf-form button[type="submit"].brf-loading,
+.brf-form .brf-submit.brf-loading {
+  cursor:         wait;
+  opacity:        0.75;
+  pointer-events: none;
+}
+
+/* Spinner appended when loading */
+.brf-form button[type="submit"].loading::after,
+.brf-form .brf-submit.brf-loading::after {
+  content:       '';
+  display:       inline-block;
+  width:         16px;
+  height:        16px;
+  border:        2px solid rgba(255, 237, 235, 0.35);
+  border-top-color: var(--nj-on-primary-container);
+  border-radius: var(--nj-radius-full);
+  animation:     nj-spin 0.65s linear infinite;
+  margin-left:   var(--nj-space-sm);
+  vertical-align: middle;
+}
+
+/* ── Success ─────────────────────────────────────────────── */
+.brf-form button[type="submit"].success,
+.brf-form .brf-submit.success {
+  background:     linear-gradient(135deg, #2d8a5e 0%, #1e6644 100%);
+  box-shadow:     0 16px 40px rgba(76, 175, 130, 0.22);
+  pointer-events: none;
+}
+
+@keyframes nj-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   11. GHOST / SECONDARY BUTTON
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-btn-secondary,
+.brf-form button.brf-secondary {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--nj-space-sm);
+  padding:         var(--nj-space-md) var(--nj-space-xl);
+  background:      rgba(255, 255, 255, 0.06);
+  color:           var(--nj-on-surface);
+  border:          1.5px solid var(--nj-border-md);
+  border-radius:   var(--nj-radius-lg);
+  font-size:       var(--nj-body-sm);
+  font-weight:     var(--brick-w-bold);
+  font-family:     'Plus Jakarta Sans', sans-serif;
+  cursor:          pointer;
+  transition:
+    background    var(--nj-dur-fast) var(--nj-ease),
+    border-color  var(--nj-dur-fast) var(--nj-ease),
+    transform     var(--nj-dur-fast) var(--nj-ease);
+  text-decoration: none;
+}
+
+.brf-form .brf-btn-secondary:hover {
+  background:   rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform:    translateY(-1px);
+}
+
+.brf-form .brf-btn-secondary:active {
+  transform:  translateY(0);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.brf-form .brf-btn-secondary:focus-visible {
+  outline:        2px solid var(--nj-tertiary);
+  outline-offset: 3px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   12. MULTI-STEP PROGRESS BAR
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-progress,
+.brf-form .brf-steps-progress {
+  margin-bottom: var(--nj-space-3xl);
+}
+
+.brf-form .brf-progress-bar {
+  height:        4px;
+  background:    var(--nj-surface-highest);
+  border-radius: var(--nj-radius-full);
+  overflow:      hidden;
+}
+
+.brf-form .brf-progress-fill {
+  height:     100%;
+  background: linear-gradient(90deg,
+    var(--nj-primary-container),
+    var(--nj-secondary-container)
+  );
+  border-radius: var(--nj-radius-full);
+  transition: width var(--nj-dur-slow) var(--nj-ease);
+}
+
+.brf-form .brf-step-indicator {
+  display:     flex;
+  align-items: center;
+  gap:         var(--nj-space-sm);
+  margin-bottom: var(--nj-space-md);
+}
+
+.brf-form .brf-step-dot {
+  width:         8px;
+  height:        8px;
+  border-radius: var(--nj-radius-full);
+  background:    var(--nj-surface-highest);
+  transition:    background var(--nj-dur-base) var(--nj-ease);
+}
+
+.brf-form .brf-step-dot.active   { background: var(--nj-primary-container); }
+.brf-form .brf-step-dot.complete { background: var(--nj-success); }
+
+
+/* ═══════════════════════════════════════════════════════════
+   13. SUCCESS & ERROR MESSAGES
+═══════════════════════════════════════════════════════════ */
+
+/* Success box */
+.brf-form .brf-success-message,
+.brf-form .brf-form-success,
+.brf-form [data-brf-success] {
+  display:       flex;
+  align-items:   flex-start;
+  gap:           var(--nj-space-lg);
+  background:    var(--nj-success-dim);
+  border:        1px solid var(--nj-border-valid);
+  border-radius: var(--nj-radius-xl);
+  padding:       var(--nj-space-xl);
+  font-size:     var(--nj-body-sm);
+  color:         var(--nj-success);
+  font-weight:   var(--brick-w-semibold);
+  line-height:   var(--brick-body-lh);
+  margin-top:    var(--nj-space-lg);
+}
+
+/* Error / validation summary */
+.brf-form .brf-form-errors,
+.brf-form .brf-error-summary,
+.brf-form [data-brf-error] {
+  display:       flex;
+  align-items:   flex-start;
+  gap:           var(--nj-space-lg);
+  background:    var(--nj-error-dim);
+  border:        1px solid var(--nj-border-error);
+  border-radius: var(--nj-radius-lg);
+  padding:       var(--nj-space-lg) var(--nj-space-xl);
+  font-size:     var(--nj-body-sm);
+  color:         var(--nj-primary);     /* #ffb3ac */
+  font-weight:   var(--brick-w-semibold);
+  line-height:   var(--brick-body-lh);
+  margin-bottom: var(--nj-space-lg);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   14. FIELD COLUMN HELPERS
+   Add class to a wrapper div in Bricks
+═══════════════════════════════════════════════════════════ */
+
+.nj-form-cols-2 {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   var(--nj-space-lg);
+}
+
+.nj-form-cols-3 {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   var(--nj-space-lg);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   15. SECTION DIVIDERS INSIDE LONG FORMS
+═══════════════════════════════════════════════════════════ */
+
+.nj-form-section-label {
+  font-size:      var(--nj-label-sm);
+  font-weight:    900;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color:          var(--nj-primary-container);
+  display:        flex;
+  align-items:    center;
+  gap:            var(--nj-space-lg);
+  margin:         var(--nj-space-3xl) 0 var(--nj-space-xl);
+}
+
+.nj-form-section-label::after {
+  content:    '';
+  flex:       1;
+  height:     1px;
+  background: var(--nj-red-dim);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   16. HELP / HINT TEXT
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-field-hint,
+.brf-form .brf-help-text,
+.brf-form .form-hint {
+  display:      block;
+  font-size:    var(--nj-label-sm);
+  color:        var(--nj-on-surface-muted);
+  margin-top:   var(--nj-space-xs);
+  line-height:  1.5;
+  padding-left: 2px;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   17. RECAPTCHA — dark mode fix
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-recaptcha,
+.brf-form .g-recaptcha {
+  margin-top:    var(--nj-space-sm);
+  filter:        invert(0.88) hue-rotate(180deg);
+  border-radius: var(--nj-radius-md);
+  overflow:      hidden;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   18. HONEYPOT — always hidden
+═══════════════════════════════════════════════════════════ */
+
+.brf-form .brf-honeypot,
+.brf-form [data-brf-honeypot] {
+  display:    none       !important;
+  visibility: hidden     !important;
+  position:   absolute   !important;
+  left:       -9999px    !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   19. PER-FORM OVERRIDES
+═══════════════════════════════════════════════════════════ */
+
+/* Checkout — larger submit button */
+[data-form-id="njnyc-checkout"] button[type="submit"],
+#njnyc-checkout button[type="submit"] {
+  font-size:      var(--nj-title-md);   /* 1.125rem */
+  padding:        var(--nj-space-xl) var(--nj-space-2xl);
+  letter-spacing: 0.04em;
+}
+
+/* Catering — constrain width */
+[data-form-id="njnyc-catering"] button[type="submit"],
+#njnyc-catering button[type="submit"] {
+  max-width: 280px;
+}
+
+/* Newsletter — inline layout */
+[data-form-id="njnyc-newsletter"] {
+  display:     flex;
+  gap:         var(--nj-space-md);
+  align-items: flex-start;
+}
+
+[data-form-id="njnyc-newsletter"] .brf-form-field {
+  flex:          1;
+  margin-bottom: 0;
+}
+
+[data-form-id="njnyc-newsletter"] button[type="submit"] {
+  width:         auto;
+  flex-shrink:   0;
+  padding:       var(--nj-space-md) var(--nj-space-xl);
+  margin-top:    0;
+  font-size:     var(--nj-label-lg);   /* 0.875rem */
+  border-radius: var(--nj-radius-md);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   20. RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 768px) {               /* your --bp-md */
+
+  .brf-form input[type="text"],
+  .brf-form input[type="email"],
+  .brf-form input[type="tel"],
+  .brf-form input[type="number"],
+  .brf-form input[type="password"],
+  .brf-form textarea,
+  .brf-form select {
+    font-size: 1rem;   /* stops iOS from zooming on focus */
+    padding:   13px 15px;
+  }
+
+  .brf-form button[type="submit"],
+  .brf-form .brf-submit {
+    padding:   var(--nj-space-lg) var(--nj-space-xl);
+    font-size: var(--nj-body-md);
+  }
+
+  .nj-form-cols-2,
+  .nj-form-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  [data-form-id="njnyc-newsletter"] {
+    flex-direction: column;
+  }
+
+  [data-form-id="njnyc-newsletter"] button[type="submit"] {
+    width: 100%;
+  }
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {               /* your --bp-xs */
+
+  .brf-form label {
+    font-size:      var(--nj-label-sm);
+    letter-spacing: 0.14em;
+  }
+
+  .brf-form .brf-form-field {
+    margin-bottom: var(--nj-space-lg);   /* 1rem */
+  }
+
+}

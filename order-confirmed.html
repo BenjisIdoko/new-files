@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Order Confirmed — Nigerian Jollof NYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="njnyc-global.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="page">
+  <nav id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">Nigerian Jollof NYC</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="catering.html">Catering</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="cart-btn" onclick="window.location.href='cart.html'">
+          <span class="ms" style="font-size:22px">shopping_bag</span>
+          <span id="nb" class="cart-count">0</span>
+        </div>
+        <button class="btn btn-red" onclick="window.location.href='cart.html'">View Cart</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container success-page">
+
+  <!-- Emoji -->
+  <div class="success-emoji">🎉</div>
+
+  <!-- Tag -->
+  <div class="success-tag">Order Confirmed</div>
+
+  <!-- Headline -->
+  <h1 class="success-h1">Your Feast is Coming!</h1>
+  <p class="success-sub">Your order is being lovingly prepared by our kitchen team.</p>
+  <p class="success-eta">Estimated delivery: 45–60 minutes</p>
+
+  <!-- Status Tracker -->
+  <div class="status-track">
+    <div class="status-step">
+      <div class="status-dot done">✓</div>
+      <div class="status-label">Paid</div>
+    </div>
+    <div class="status-line done"></div>
+    <div class="status-step">
+      <div class="status-dot active">🔥</div>
+      <div class="status-label active">Preparing</div>
+    </div>
+    <div class="status-line"></div>
+    <div class="status-step">
+      <div class="status-dot pending">🛵</div>
+      <div class="status-label">On the way</div>
+    </div>
+    <div class="status-line"></div>
+    <div class="status-step">
+      <div class="status-dot pending">🍛</div>
+      <div class="status-label">Delivered</div>
+    </div>
+  </div>
+
+  <!-- Order Card -->
+  <div class="success-card">
+    <div class="ref-label">Order Reference</div>
+    <!-- JS writes real order number here -->
+    <div class="ref-val" id="order-ref">NJ-A8X2KP</div>
+    <div class="card-divider"></div>
+    <div class="card-line">
+      <span class="lbl">Payment</span>
+      <span class="val ok" id="payment-status">Confirmed ✓</span>
+    </div>
+    <div class="card-line">
+      <span class="lbl">Status</span>
+      <span class="val gold">In Preparation</span>
+    </div>
+    <div class="card-line">
+      <span class="lbl">Delivery</span>
+      <span class="val">45–60 min</span>
+    </div>
+    <div class="card-line" id="total-line">
+      <span class="lbl">Total Paid</span>
+      <span class="val" id="order-total">$63.74</span>
+    </div>
+    <div class="card-divider"></div>
+    <div style="font-size:.68rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--nj-gold);text-align:center">
+      The Modern Griot Experience
+    </div>
+  </div>
+
+  <!-- Zelle payment box — only shows when method = zelle -->
+  <div class="zelle-box" id="zelle-box">
+    <div class="zelle-title">
+      💛 Complete Your Zelle Payment
+    </div>
+    <p class="zelle-detail">Send payment to: <span>nigerianjollofnyc@gmail.com</span></p>
+    <p class="zelle-detail">Or phone: <span>+1 (212) 555-0183</span></p>
+    <div class="zelle-amount" id="zelle-amount">$63.74</div>
+    <p class="zelle-detail">Reference: <span id="zelle-ref">NJ-A8X2KP</span></p>
+    <p class="zelle-note">
+      Your order is being held. Once we confirm your Zelle payment
+      we will begin preparation immediately. This usually takes
+      under 5 minutes during business hours.
+    </p>
+  </div>
+
+  <!-- Actions -->
+  <div class="success-actions">
+      <a href="index.html" class="btn btn-red">Back to Home</a>
+      <a href="menu.html" class="btn btn-outline">Order Again</a>
+  </div>
+
+</div>
+
+<script>
+/* ── Read URL params after Stripe redirect ──
+   Stripe sends back: ?order=123
+   We read the order number from the URL
+   and display it on the page
+*/
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var orderId = params.get('order');
+  var method  = params.get('method'); /* 'zelle' shows the zelle box */
+
+  /* Order reference — if Stripe webhook saved it to localStorage */
+  var lastOrder = sessionStorage.getItem('nj_last_order');
+  if(lastOrder){
+    try{
+      var o = JSON.parse(lastOrder);
+      if(o.order_number){
+        var ref = document.getElementById('order-ref');
+        if(ref) ref.textContent = o.order_number;
+      }
+      if(o.total){
+        var tot = document.getElementById('order-total');
+        if(tot) tot.textContent = '$' + parseFloat(o.total).toFixed(2);
+        var zt = document.getElementById('zelle-amount');
+        if(zt) zt.textContent = '$' + parseFloat(o.total).toFixed(2);
+        var zr = document.getElementById('zelle-ref');
+        if(zr) zr.textContent = o.order_number;
+      }
+    }catch(e){}
+  }
+
+  /* Show Zelle box if method param present */
+  if(method === 'zelle'){
+    var zb = document.getElementById('zelle-box');
+    if(zb) zb.classList.add('show');
+    var ps = document.getElementById('payment-status');
+    if(ps){ps.textContent = 'Awaiting Zelle';ps.style.color='var(--nj-gold)';}
+  }
+
+  /* Clear cart */
+  localStorage.removeItem('njc26');
+  sessionStorage.removeItem('nj_last_order');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Signature Jollof Rice">
+  <rect width="900" height="900" fill="#151313"/>
+  <circle cx="450" cy="460" r="315" fill="#f2eadf"/>
+  <circle cx="450" cy="460" r="258" fill="#c93f24"/>
+  <g fill="#f2a51c" opacity=".95">
+    <circle cx="340" cy="345" r="46"/>
+    <circle cx="510" cy="322" r="36"/>
+    <circle cx="570" cy="500" r="44"/>
+    <circle cx="390" cy="555" r="38"/>
+    <circle cx="455" cy="435" r="52"/>
+  </g>
+  <g fill="#7d2117" opacity=".55">
+    <path d="M280 472c88-44 209-63 333-31 13 3 11 23-3 21-114-19-217-4-313 35-16 6-31-17-17-25z"/>
+    <path d="M338 620c72 24 157 25 235-7 18-7 30 18 12 28-83 44-192 41-262 10-16-7-2-37 15-31z"/>
+  </g>
+  <g fill="#244c2b">
+    <ellipse cx="615" cy="365" rx="54" ry="19" transform="rotate(-28 615 365)"/>
+    <ellipse cx="300" cy="565" rx="46" ry="17" transform="rotate(24 300 565)"/>
+  </g>
+  <text x="450" y="810" text-anchor="middle" fill="#ffdea8" font-family="Arial, sans-serif" font-size="42" font-weight="800">SIGNATURE JOLLOF</text>
+</svg>
